@@ -1,0 +1,6 @@
+{
+  "name": "Bayu Eka Putra — Portofolio & Ekosistem Usaha",
+  "description": "Website portofolio web pribadi dan ekosistem usaha Bayu Eka Putra dengan REST API lengkap, manajemen proyek CRUD, dan penguji endpoint bergaya HTTPie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
