@@ -9,6 +9,7 @@ import {
   Check,
   Code2,
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 import type { Project, ProjectCategory, ProjectInput, ApiErrorResponse } from '../types/portfolio';
 
 interface ProjectsSectionProps {
@@ -46,6 +47,27 @@ function ProjectVisual({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
 
   if (project.gambarUrl && !failed) {
+    const isLightLogoAsset =
+      project.gambarUrl.includes('image_157e20e4.png') ||
+      project.gambarUrl.includes('image_ba915065.png');
+    const isDarkLogoAsset = project.gambarUrl.includes('image_1f55fcf2.png');
+    if (isLightLogoAsset || isDarkLogoAsset) {
+      return (
+        <div
+          className={`flex h-full w-full items-center justify-center p-4 ${
+            isDarkLogoAsset ? 'bg-[#0b1322]' : 'bg-[#f4f5f2]'
+          }`}
+        >
+          <img
+            src={project.gambarUrl}
+            alt={`Logo ${project.judul}`}
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className="h-full max-h-52 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+          />
+        </div>
+      );
+    }
     return (
       <img
         src={project.gambarUrl}
@@ -226,16 +248,18 @@ export function ProjectsSection({ projects, onRefresh }: ProjectsSectionProps) {
     <section id="proyek" className="scroll-mt-20 py-14 lg:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-medium text-[#d4af37]">Portofolio &amp; Studi Kasus</p>
-            <h2 className="mt-2 font-display-serif text-3xl font-semibold tracking-tight text-[#eef4f0] sm:text-4xl">
-              Proyek Pilihan
-            </h2>
-            <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#a6b7ac]">
-              Seluruh daftar proyek ini diambil secara dinamis dari endpoint REST{' '}
-              <span className="font-code text-xs text-[#dce8e0]">/api/projects</span> dan mendukung operasi tambah, ubah, serta hapus.
-            </p>
-          </div>
+          <Reveal variant="up">
+            <div>
+              <p className="text-xs font-medium text-[#d4af37]">Portofolio &amp; Studi Kasus</p>
+              <h2 className="mt-2 font-display-serif text-3xl font-semibold tracking-tight text-[#eef4f0] sm:text-4xl">
+                Proyek Pilihan
+              </h2>
+              <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#a6b7ac]">
+                Seluruh daftar proyek ini diambil secara dinamis dari endpoint REST{' '}
+                <span className="font-code text-xs text-[#dce8e0]">/api/projects</span> dan mendukung operasi tambah, ubah, serta hapus.
+              </p>
+            </div>
+          </Reveal>
 
           <button
             type="button"
@@ -298,14 +322,14 @@ export function ProjectsSection({ projects, onRefresh }: ProjectsSectionProps) {
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, idx) => (
+              <Reveal key={project.id} variant="up" delay={(idx % 2) * 85}>
               <article
-                key={project.id}
                 onClick={() => {
                   setSelectedProject(project);
                   setConfirmDeleteId(null);
                 }}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#121c17] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d4af37]/35"
+                className="card-lift group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#121c17] hover:border-[#d4af37]/35"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-[#18261f]">
                   <ProjectVisual project={project} />
@@ -350,6 +374,7 @@ export function ProjectsSection({ projects, onRefresh }: ProjectsSectionProps) {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         )}
@@ -358,7 +383,7 @@ export function ProjectsSection({ projects, onRefresh }: ProjectsSectionProps) {
       {/* Detail Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="detail-project-title"
@@ -481,7 +506,7 @@ export function ProjectsSection({ projects, onRefresh }: ProjectsSectionProps) {
       {/* Create / Edit Form Modal */}
       {formOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="form-project-title"

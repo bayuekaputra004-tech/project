@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
-import { Check, ExternalLink, Mail, MapPin, Send } from 'lucide-react';
+import { Check, ExternalLink, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Reveal } from './Reveal';
 import type { ApiErrorResponse, ContactResponse, Profile } from '../types/portfolio';
 
 interface ContactSectionProps {
@@ -55,7 +56,7 @@ export function ContactSection({ profile }: ContactSectionProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left info */}
-          <div className="lg:col-span-5">
+          <Reveal variant="left" className="lg:col-span-5">
             <p className="text-xs font-medium text-[#d4af37]">Kolaborasi &amp; Pesan</p>
             <h2 className="mt-2 font-display-serif text-3xl font-semibold tracking-tight text-[#eef4f0] sm:text-4xl">
               Hubungi Saya
@@ -75,6 +76,38 @@ export function ContactSection({ profile }: ContactSectionProps) {
                       className="font-medium text-[#eef4f0] hover:text-[#d4af37]"
                     >
                       {profile.email}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 py-4">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#d4af37]" aria-hidden="true" />
+                <div>
+                  <dt className="text-xs text-[#a6b7ac]">Telepon</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`tel:${profile.telepon.replace(/[^+\d]/g, '')}`}
+                      className="font-medium text-[#eef4f0] tabular-nums hover:text-[#d4af37]"
+                    >
+                      {profile.telepon}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 py-4">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8ce99a]" aria-hidden="true" />
+                <div>
+                  <dt className="text-xs text-[#a6b7ac]">WhatsApp</dt>
+                  <dd className="mt-0.5">
+                    <a
+                      href={`https://wa.me/${profile.whatsapp.replace(/^0/, '62').replace(/[^\d]/g, '')}`}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="font-medium text-[#8ce99a] tabular-nums hover:underline"
+                    >
+                      {profile.whatsapp}
                     </a>
                   </dd>
                 </div>
@@ -107,10 +140,10 @@ export function ContactSection({ profile }: ContactSectionProps) {
                 </div>
               </div>
             </dl>
-          </div>
+          </Reveal>
 
           {/* Right Form */}
-          <div className="rounded-xl border border-white/[0.08] bg-[#121c17] p-6 sm:p-8 lg:col-span-7">
+          <Reveal variant="right" delay={100} className="rounded-xl border border-white/[0.08] bg-[#121c17] p-6 sm:p-8 lg:col-span-7">
             <h3 className="font-display-serif text-xl font-semibold text-[#eef4f0]">
               Formulir Pesan
             </h3>
@@ -195,13 +228,13 @@ export function ContactSection({ profile }: ContactSectionProps) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#d4af37] px-6 text-sm font-semibold text-[#0b110e] transition-colors duration-150 hover:bg-[#e5c455] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37]"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-[#d4af37] px-6 text-sm font-semibold text-[#0b110e] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e5c455] active:scale-[0.98] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af37]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 {isSubmitting ? 'Mengirim Pesan...' : 'Kirim Pesan'}
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

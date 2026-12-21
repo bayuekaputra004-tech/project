@@ -1,4 +1,4 @@
-import express, { Request, Response, NextFunction } from 'express';
+import express, { type Request, type Response, type NextFunction } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -122,44 +122,344 @@ function validateProjectPayload(body: unknown): {
 // Data in-memory sesuai spesifikasi tugas (Profile, Skill, Project, ContactMessage)
 const profileData: Profile = {
   nama: 'Bayu Eka Putra',
-  nim: '2025.03.0014',
+  nim: '202515015',
   programStudi: 'Teknologi Rekayasa Perangkat Lunak',
   institusi: 'Politeknik Kelapa Sawit Citra Widya Edukasi',
   semester: 'Semester 3',
   mataKuliah: 'Pemrograman Terapan',
   lokasi: 'Bekasi, Jawa Barat',
-  fotoUrl: '/src/assets/images/bayu_portrait_1797790328084.jpg',
-  email: 'bayu.ekaputra@contoh.id',
-  githubUrl: 'https://github.com/bayuekaputra004-tech/fortofolio-bayu-eka-putra',
+  fotoUrl: '/assets/aistudio/image_cf712a94.png',
+  email: 'bayuekaputra004@gmail.com',
+  telepon: '082260067190',
+  whatsapp: '083193773209',
+  githubUrl: 'https://github.com/bayuekaputra004-tech/project',
   deskripsiSingkat:
-    'Mahasiswa Politeknik Kelapa Sawit Citra Widya Edukasi sekaligus penggiat ekosistem usaha agrikultur dan digitalisasi UMKM. Berfokus membangun aplikasi web berbasis arsitektur MVC, RESTful API yang rapi, serta solusi teknologi praktis untuk rantai pasok perkebunan modern.',
+    'Anak ke-2 di keluarga, mahasiswa D4 Teknologi Rekayasa Perangkat Lunak di Politeknik Kelapa Sawit Citra Widya Edukasi sekaligus wirausahawan. Saat ini berfokus mengembangkan Mimi Joki, penjualan Mie Petir & produk digital, serta mengelola kebun kelapa sawit pribadi seluas 10 hektar.',
+  catatanPribadi:
+    'Selain dunia kuliah, teknologi, dan usaha, saya juga menulis buku dokumenter perjalanan hidup sendiri serta sesekali berkarya melalui penulisan novel.',
+  fokusSaatIni: [
+    'Owner Mimi Joki (layanan tugas akademik & skripsi)',
+    'Kuliah D4 Teknologi Rekayasa Perangkat Lunak (TRPL)',
+    'Penjualan Mie Petir & produk digital',
+    'Pengelolaan kebun kelapa sawit pribadi (10 hektar)',
+  ],
   taglineList: [
-    'Mahasiswa Teknologi Rekayasa Perangkat Lunak',
-    'Pengembang Backend Spring Boot & REST API',
-    'Pembangun Ekosistem Usaha & Solusi Agri-Tech',
+    'Owner Mimi Joki & Mahasiswa TRPL',
+    'Pengembang Produk Digital & Penjualan Mie Petir',
+    'Pengelola Kebun Sawit & Penulis Dokumenter',
   ],
   pendidikan: [
     {
       id: 1,
       institusi: 'Politeknik Kelapa Sawit Citra Widya Edukasi',
       jenjang: 'D4 Teknologi Rekayasa Perangkat Lunak',
-      periode: '2025 – Sekarang',
+      periode: 'Sedang Ditempuh',
       keterangan:
-        'Mendalami arsitektur MVC, pengembangan RESTful API dengan Spring Boot, basis data relasional, serta rekayasa sistem perkebunan.',
+        'Mendalami arsitektur MVC, pengembangan RESTful API dengan Spring Boot, basis data relasional, serta rekayasa sistem perkebunan kelapa sawit.',
     },
     {
       id: 2,
-      institusi: 'SMA / SMK Negeri Unggulan',
-      jenjang: 'Rekayasa Perangkat Lunak / IPA',
-      periode: '2022 – 2025',
+      institusi: 'Politeknik Piksi Ganesha Bandung',
+      jenjang: 'S1 Farmasi',
+      periode: 'Perguruan Tinggi',
       keterangan:
-        'Fondasi pemrograman web, logika algoritma, administrasi jaringan dasar, dan kepemimpinan kegiatan kewirausahaan siswa.',
+        'Menempuh pendidikan tinggi bidang kefarmasian yang melatih ketelitian analisis, dokumentasi terstruktur, dan pemecahan masalah berbasis prosedur.',
+    },
+    {
+      id: 3,
+      institusi: 'SMK Abdurrab Pekanbaru',
+      jenjang: 'Sekolah Menengah Kejuruan',
+      periode: 'Pendidikan Menengah',
+      keterangan:
+        'Membangun fondasi keahlian vokasi, kepemimpinan sebagai Ketua OSIS 2 periode, serta prestasi karya tulis ilmiah dan video dokumenter.',
+    },
+    {
+      id: 4,
+      institusi: 'SMP Negeri 2 Kempas',
+      jenjang: 'Sekolah Menengah Pertama',
+      periode: 'Pendidikan Menengah Pertama',
+      keterangan:
+        'Aktif dalam kepemimpinan siswa dengan amanah sebagai Ketua OSIS selama 2 periode serta mempertahankan prestasi akademik.',
+    },
+    {
+      id: 5,
+      institusi: 'SDN 025 Harapan Jaya',
+      jenjang: 'Sekolah Dasar',
+      periode: 'Pendidikan Dasar',
+      keterangan:
+        'Pendidikan dasar yang membentuk dasar literasi, numerasi, dan pengalaman awal kepemimpinan sebagai ketua kelas serta juara kelas.',
+    },
+    {
+      id: 6,
+      institusi: 'PAUD Terpadu Pandan Wangi',
+      jenjang: 'Taman Kanak-Kanak',
+      periode: 'Pendidikan Anak Usia Dini',
+      keterangan:
+        'Tahap awal pendidikan untuk membangun karakter, kreativitas, dan kemampuan bersosialisasi.',
+    },
+  ],
+  ekosistemUsaha: [
+    {
+      id: 1,
+      nama: 'Radenmass Travel',
+      peran: 'Pendiri',
+      lokasi: 'Pekanbaru – Tembilahan',
+      status: 'Pengalaman Usaha',
+      bidang: 'Transportasi',
+      deskripsi: 'Layanan travel dan transportasi penumpang antar kota rute Pekanbaru – Tembilahan.',
+    },
+    {
+      id: 2,
+      nama: 'Koperasi Simpan Pinjam Raden Mas',
+      peran: 'Pendiri & Pengurus',
+      lokasi: 'Pekanbaru & Kota Bekasi',
+      status: 'Aktif',
+      bidang: 'Keuangan & Koperasi',
+      deskripsi:
+        'Layanan simpan pinjam dana mahasiswa: pinjaman plafon Rp 100 ribu – Rp 10 juta (tenor 1–12 bulan, cair 1×24 jam) serta program Tabungan Raden Mas (TAMA, DEKA, TARA) bebas biaya admin.',
+    },
+    {
+      id: 3,
+      nama: 'Gebu Indonesia',
+      peran: 'Founder',
+      lokasi: 'Indonesia',
+      status: 'Usaha',
+      bidang: 'Penyaluran SDM',
+      deskripsi: 'Platform penyedia tenaga kerja paruh waktu (part time) untuk mendukung kebutuhan operasional mitra usaha.',
+    },
+    {
+      id: 4,
+      nama: 'Mie Petir',
+      peran: 'Founder',
+      lokasi: 'Bekasi',
+      status: 'Aktif',
+      bidang: 'Kuliner',
+      deskripsi:
+        'Usaha kuliner mie pedas "Pedasnya Meledak!" di Bekasi dengan menu mie goreng pedas, telur ceplok, dan pelengkap sayuran segar.',
+    },
+    {
+      id: 5,
+      nama: 'Mimi Joki',
+      peran: 'Founder & Owner',
+      lokasi: 'Online',
+      status: 'Aktif',
+      bidang: 'Layanan Akademik',
+      deskripsi:
+        'Jasa akademik & skripsi (BAB 1–6), olah data statistik SPSS, slide PPT presentasi, formatting dokumen & sitasi Mendeley/Zotero, serta tugas kuliah harian.',
+      tautan: 'https://mimijoki-2zzapeyz.manus.space/',
+    },
+    {
+      id: 6,
+      nama: 'Perkebunan Kelapa Sawit Pribadi (10 Hektar)',
+      peran: 'Pemilik & Pengelola',
+      lokasi: 'Lahan Pribadi',
+      status: 'Belum Menghasilkan',
+      bidang: 'Agrikultur',
+      deskripsi: 'Mengelola secara mandiri lahan kebun kelapa sawit seluas 10 hektar yang saat ini berada pada tahap pengembangan dan belum menghasilkan.',
+    },
+    {
+      id: 7,
+      nama: 'Petir Store & Produk Digital',
+      peran: 'Founder & Owner',
+      lokasi: 'Online',
+      status: 'Aktif',
+      bidang: 'Produk Digital',
+      deskripsi:
+        'Penjualan produk digital meliputi paket langganan produktivitas AI (penyimpanan 5 TB) serta layanan kebutuhan media sosial (TikTok, Instagram, Facebook) dengan pembayaran QRIS.',
+    },
+    {
+      id: 8,
+      nama: 'UMKM Mas Bay (Kios Mas Bay)',
+      peran: 'Founder & Owner',
+      lokasi: 'Operasional Langsung',
+      status: 'Aktif',
+      bidang: 'Retail, Kuliner & Jasa',
+      deskripsi:
+        'Menyediakan kebutuhan harian (kopi cup, Pop Mie, Surya batangan, obat umum), produk makanan (kurma kemasan & rice bowl), serta layanan Agen BRILink, top up e-wallet, dan e-money/Flazz.',
+    },
+  ],
+  pengalamanKerja: [
+    {
+      id: 1,
+      posisi: 'Asisten Kebun',
+      instansi: 'PT INECDA',
+      lokasi: 'Indragiri Hulu',
+      bidang: 'Perkebunan Kelapa Sawit',
+      deskripsi: 'Terlibat dalam pengelolaan serta pengawasan kegiatan operasional perkebunan kelapa sawit di lapangan.',
+    },
+    {
+      id: 2,
+      posisi: 'Supervisor',
+      instansi: 'PT Pertamina (Anak Cabang PT Asta Delapan Windu)',
+      lokasi: 'Operasional Cabang',
+      bidang: 'Pengawasan & Operasional',
+      deskripsi: 'Mengawasi jalannya operasional harian, koordinasi tim kerja, serta pencapaian standar prosedur perusahaan.',
+      gambarList: [
+        {
+          src: '/assets/aistudio/pertamina_tim.png',
+          alt: 'Dokumentasi kebersamaan tim operasional PT Pertamina (PT Asta Delapan Windu)',
+        },
+        {
+          src: '/assets/aistudio/pertamina_selfie.png',
+          alt: 'Potret Bayu Eka Putra mengenakan seragam kerja merah PT Pertamina',
+        },
+      ],
+    },
+    {
+      id: 3,
+      posisi: 'Kepala OTC',
+      instansi: 'Klinik dan Apotek dr. Misbah Durian',
+      lokasi: 'Pekanbaru',
+      bidang: 'Farmasi & Kesehatan',
+      deskripsi: 'Memimpin pengelolaan bagian obat bebas (Over-the-Counter), ketersediaan stok, dan kualitas pelayanan pelanggan.',
+      gambarList: [
+        {
+          src: '/assets/aistudio/klinik_misbah_tim.png',
+          alt: 'Dokumentasi operasional tim di Klinik dan Apotek dr. Misbah Durian Pekanbaru',
+        },
+        {
+          src: '/assets/aistudio/image_9c9baa6e.png',
+          alt: 'Potret Bayu Eka Putra bertugas dengan kartu identitas di Apotek dr. Misbah Durian Pekanbaru',
+        },
+      ],
+    },
+    {
+      id: 4,
+      posisi: 'Petugas Farmasi',
+      instansi: 'RSUD Arifin Achmad',
+      lokasi: 'Pekanbaru',
+      bidang: 'Farmasi & Kesehatan',
+      deskripsi: 'Menjalankan pelayanan kefarmasian rumah sakit sesuai standar ketelitian, dokumentasi, dan keselamatan pasien.',
+      gambarList: [
+        {
+          src: '/assets/aistudio/rsud_selfie.png',
+          alt: 'Potret Bayu Eka Putra bertugas dengan seragam medis di RSUD Arifin Achmad Pekanbaru',
+        },
+        {
+          src: '/assets/aistudio/rsud_tim.png',
+          alt: 'Dokumentasi bersama rekan kerja di ruang farmasi RSUD Arifin Achmad Pekanbaru',
+        },
+        {
+          src: '/assets/aistudio/rsud_kotak_obat.png',
+          alt: 'Penataan kotak obat emergensi, ampul, dan alat medis di RSUD Arifin Achmad',
+        },
+        {
+          src: '/assets/aistudio/rsud_infus.png',
+          alt: 'Persiapan cairan infus 500 mL dan perlengkapan steril di instalasi farmasi RSUD Arifin Achmad',
+        },
+      ],
+    },
+    {
+      id: 5,
+      posisi: 'Sales',
+      instansi: 'PT Siantar Top',
+      lokasi: 'Pekanbaru',
+      bidang: 'Pemasaran & Distribusi',
+      deskripsi: 'Mengelola aktivitas penjualan, kunjungan mitra toko, serta perluasan distribusi produk di wilayah Pekanbaru.',
+    },
+    {
+      id: 6,
+      posisi: 'Satpam',
+      instansi: 'Perumahan Delima',
+      lokasi: 'Pekanbaru',
+      bidang: 'Keamanan',
+      deskripsi: 'Menjaga keamanan, ketertiban, serta kenyamanan lingkungan perumahan dan tamu yang keluar masuk.',
+      gambarList: [
+        {
+          src: '/assets/aistudio/satpam_pekanbaru.png',
+          alt: 'Potret Bayu Eka Putra mengenakan seragam dinas Satpam',
+        },
+      ],
+    },
+    {
+      id: 7,
+      posisi: 'Driver',
+      instansi: 'Maxim',
+      lokasi: 'Pekanbaru',
+      bidang: 'Transportasi Online',
+      deskripsi: 'Memberikan layanan transportasi dan pengantaran dengan mengutamakan ketepatan waktu serta pelayanan ramah.',
+      gambarList: [
+        {
+          src: '/assets/aistudio/driver_maxim_pekanbaru.png',
+          alt: 'Dokumentasi kegiatan sebagai Driver Maxim Pekanbaru (Maret 2024)',
+        },
+      ],
+    },
+  ],
+  prestasi: [
+    {
+      id: 1,
+      judul: 'Juara 1 Lomba Karya Tulis Ilmiah',
+      tingkat: 'Tingkat se-Sumatra',
+      bidang: 'Sains & Inovasi',
+      deskripsi: 'Meraih juara pertama melalui inovasi formulasi krim anti jerawat berbahan dasar limbah kulit durian.',
+    },
+    {
+      id: 2,
+      judul: 'Juara 1 Lomba Video Dokumenter',
+      tingkat: 'Tingkat se-Sumatra',
+      bidang: 'Media & Kreatif',
+      deskripsi: 'Memenangkan kompetisi video dokumenter se-Sumatra dalam rangkaian acara Milad SMK Abdurrab Pekanbaru.',
+    },
+    {
+      id: 3,
+      judul: 'Juara O2SN Cabang Laga Silat',
+      tingkat: 'Indragiri Hilir',
+      bidang: 'Olahraga Bela Diri',
+      deskripsi: 'Meraih juara pada ajang Olimpiade Olahraga Siswa Nasional (O2SN) Kabupaten Indragiri Hilir cabang laga silat.',
+    },
+    {
+      id: 4,
+      judul: 'Juara Kelas Berkelanjutan',
+      tingkat: 'SD hingga SMK',
+      bidang: 'Akademik',
+      deskripsi: 'Konsisten meraih peringkat juara kelas sejak jenjang sekolah dasar hingga sekolah menengah kejuruan.',
+    },
+  ],
+  organisasi: [
+    {
+      id: 1,
+      peran: 'Ketua Kelas',
+      organisasi: 'Lintas Jenjang Pendidikan',
+      periode: 'SD – Saat Ini',
+      deskripsi: 'Dipercaya mengemban amanah kepemimpinan dan koordinasi kelas secara berkelanjutan sejak SD hingga perkuliahan.',
+    },
+    {
+      id: 2,
+      peran: 'Ketua OSIS',
+      organisasi: 'SMK Abdurrab Pekanbaru',
+      periode: '2 Periode',
+      deskripsi: 'Memimpin kepengurusan organisasi siswa intra sekolah selama dua periode berturut-turut.',
+      gambarList: [
+        {
+          src: '/assets/aistudio/image_a196684f.png',
+          alt: 'Dokumentasi kepengurusan OSIS SMK Abdurrab Pekanbaru',
+        },
+      ],
+    },
+    {
+      id: 3,
+      peran: 'Ketua OSIS',
+      organisasi: 'SMP Negeri 2 Kempas',
+      periode: '2 Periode',
+      deskripsi: 'Menggerakkan program kesiswaan dan menjadi perwakilan utama siswa selama dua periode kepemimpinan.',
+    },
+    {
+      id: 4,
+      peran: 'Ketua Pemuda',
+      organisasi: 'Desa Harapan Jaya',
+      periode: '1 Periode',
+      deskripsi: 'Mengkoordinasikan kegiatan kepemudaan, sosial, dan kemasyarakatan di tingkat desa selama satu periode.',
     },
   ],
   tautanSosial: [
-    { label: 'GitHub', url: 'https://github.com/bayuekaputra004-tech/fortofolio-bayu-eka-putra', handle: '@bayuekaputra004-tech' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/in/bayuekaputra', handle: 'in/bayuekaputra' },
-    { label: 'Email', url: 'mailto:bayu.ekaputra@contoh.id', handle: 'bayu.ekaputra@contoh.id' },
+    { label: 'GitHub', url: 'https://github.com/bayuekaputra004-tech/project', handle: '@bayuekaputra004-tech' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/bayu-eka-putra-64623633b', handle: 'in/bayu-eka-putra-64623633b' },
+    { label: 'Instagram', url: 'https://www.instagram.com/radenmas_bayu_diningrath_', handle: '@radenmas_bayu_diningrath_' },
+    { label: 'Mimi Joki', url: 'https://mimijoki-2zzapeyz.manus.space/', handle: 'mimijoki-2zzapeyz.manus.space' },
+    { label: 'Email', url: 'mailto:bayuekaputra004@gmail.com', handle: 'bayuekaputra004@gmail.com' },
+    { label: 'Telepon', url: 'tel:082260067190', handle: '082260067190' },
+    { label: 'WhatsApp', url: 'https://wa.me/6283193773209', handle: '083193773209' },
   ],
 };
 
@@ -212,55 +512,55 @@ let nextProjectId = 5;
 const projectsData: Project[] = [
   {
     id: 1,
-    judul: 'Sistem Grading Tandan Buah Segar',
+    judul: 'SIGAP CWE — Sistem Pengelolaan & Pengambilan Seragam',
     deskripsi:
-      'Aplikasi web pencatatan mutu dan sortasi tandan buah segar (TBS) kelapa sawit di lapangan. Mendukung klasifikasi fraksi kematangan, rekap berat harian, serta ekspor laporan untuk unit pabrik dan mitra petani.',
-    teknologi: 'Spring Boot, Thymeleaf, REST API, MySQL',
-    kategori: 'Agri-Tech',
+      'Sistem pengelolaan dan pengambilan seragam di Politeknik Kelapa Sawit Citra Widya Edukasi. Dikelola secara aktif pada repositori GitHub sigap-cwe dan terus dikembangkan untuk mendukung pencatatan serta distribusi seragam yang tertib.',
+    teknologi: 'GitHub Repository, Web Development, REST API',
+    kategori: 'Sistem Web',
     tahun: '2026',
-    peran: 'Backend & Perancang Data',
-    status: 'Selesai',
-    gambarUrl: '/src/assets/images/project_sawit_grade_1797790330374.jpg',
-    tautan: 'https://github.com/bayuekaputra004-tech/fortofolio-bayu-eka-putra',
+    peran: 'Pengembang Utama',
+    status: 'Dalam Pengembangan',
+    gambarUrl: '/assets/aistudio/image_ba915065.png',
+    tautan: 'https://github.com/bayuekaputra004-tech/sigap-cwe',
   },
   {
     id: 2,
-    judul: 'Sistem Absensi Praktikum Berbasis Web',
+    judul: 'Mimi Joki',
     deskripsi:
-      'Platform manajemen kehadiran mahasiswa dan asisten laboratorium berbasis arsitektur MVC. Menyediakan pencatatan jam masuk, riwayat kehadiran per mata kuliah, validasi formulir, dan endpoint JSON siap uji dengan HTTPie.',
-    teknologi: 'Java 21, Spring Boot, Maven, Validation',
-    kategori: 'Sistem Web',
+      'Platform dan repositori resmi jasa akademik & skripsi Mimi Joki. Melayani paket skripsi (BAB 1–6), olah data SPSS, desain slide PPT, layouting & sitasi Mendeley/Zotero, serta tugas kuliah harian. Terhubung dengan website aktif mimijoki-2zzapeyz.manus.space dan kontak WA 0822-1169-7190.',
+    teknologi: 'GitHub Repository, Web Platform, Layanan Digital',
+    kategori: 'Usaha & UMKM',
     tahun: '2026',
-    peran: 'Pengembang Full-Stack',
-    status: 'Aktif',
-    gambarUrl: '/src/assets/images/project_absensi_web_1797790329611.jpg',
-    tautan: 'https://github.com/bayuekaputra004-tech/fortofolio-bayu-eka-putra',
+    peran: 'Founder & Owner',
+    status: 'Dalam Pengembangan',
+    gambarUrl: '/assets/aistudio/image_157e20e4.png',
+    tautan: 'https://github.com/bayuekaputra004-tech/mimi-joki',
   },
   {
     id: 3,
-    judul: 'Katalog Ekosistem Usaha Agrikultur',
+    judul: 'Project — Repositori Utama & Ekosistem Digital',
     deskripsi:
-      'Ruang etalase digital terpadu untuk memasarkan produk olahan pertanian lokal, mulai dari kopi sangrai, minyak nabati kemasan, hingga paket distribusi UMKM. Dirancang dengan katalog cepat dan integrasi formulir pemesanan.',
-    teknologi: 'React, TypeScript, Express, Tailwind CSS',
-    kategori: 'Usaha & UMKM',
-    tahun: '2025',
-    peran: 'Inisiator & Frontend Developer',
-    status: 'Aktif',
-    gambarUrl: '/src/assets/images/project_umkm_eco_1797790330272.jpg',
-    tautan: 'https://github.com/bayuekaputra004-tech/fortofolio-bayu-eka-putra',
+      'Repositori utama ekosistem Radenmas Korporation untuk kumpulan pengembangan proyek web, eksperimen kode, serta materi portofolio dan produk digital. Dikelola terbuka di GitHub dan terus disempurnakan secara bertahap.',
+    teknologi: 'GitHub Repository, Spring Boot, Web UI',
+    kategori: 'Sistem Web',
+    tahun: '2026',
+    peran: 'Pengembang Utama',
+    status: 'Dalam Pengembangan',
+    gambarUrl: '/assets/aistudio/image_1f55fcf2.png',
+    tautan: 'https://github.com/bayuekaputra004-tech/project',
   },
   {
     id: 4,
-    judul: 'API Inventaris Pupuk & Sarana Kebun',
+    judul: 'REST API Portofolio & Pengujian HTTPie',
     deskripsi:
-      'Layanan RESTful API murni untuk mengelola stok pupuk, herbisida, dan perlengkapan perawatan kebun. Mendukung operasi CRUD penuh, pencarian berdasarkan kategori dengan query parameter, serta penanganan kode status 200, 201, 204, 400, dan 404.',
-    teknologi: 'Spring Boot, @RestController, HTTPie, H2',
+      'Layanan RESTful API portofolio untuk mengelola profil, daftar keahlian, CRUD proyek (GET, POST, PUT, DELETE), dan validasi formulir kontak lengkap dengan respons kode status 200, 201, 204, 400, dan 404.',
+    teknologi: 'Spring Boot, @RestController, Express, HTTPie',
     kategori: 'REST API',
     tahun: '2026',
-    peran: 'API Architect',
-    status: 'Selesai',
+    peran: 'Backend Developer',
+    status: 'Dalam Pengembangan',
     gambarUrl: '',
-    tautan: 'https://github.com/bayuekaputra004-tech/fortofolio-bayu-eka-putra',
+    tautan: 'https://github.com/bayuekaputra004-tech/project',
   },
 ];
 
@@ -506,18 +806,49 @@ async function startServer() {
     });
   });
 
+  // Serve formatted assignment PDF explicitly (inline preview or ?download=1 attachment)
+  const pdfFilename = '202515015_BayuEkaPutra_PortofolioSpringBoot.pdf';
+  app.get(`/${pdfFilename}`, (req: Request, res: Response) => {
+    const publicPdf = path.resolve(__dirname, 'public', pdfFilename);
+    const distPdf = path.resolve(__dirname, 'dist', pdfFilename);
+    const targetPdf = fs.existsSync(publicPdf) ? publicPdf : distPdf;
+    if (!fs.existsSync(targetPdf)) {
+      res.status(404).send('Berkas PDF tidak ditemukan.');
+      return;
+    }
+    const isDownload = req.query.download === '1';
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader(
+      'Content-Disposition',
+      `${isDownload ? 'attachment' : 'inline'}; filename="${pdfFilename}"`
+    );
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(targetPdf);
+  });
+
   // Mount Vite middleware in dev, or static dist in production
   const isProduction = process.env.NODE_ENV === 'production';
   const distDir = path.resolve(__dirname, 'dist');
+  let viteMounted = false;
 
   if (!isProduction) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else if (fs.existsSync(distDir)) {
+    try {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+      viteMounted = true;
+    } catch (err) {
+      if (!fs.existsSync(distDir)) {
+        throw err;
+      }
+      console.warn('Vite tidak tersedia, menyajikan berkas produksi dari dist/.');
+    }
+  }
+
+  if (!viteMounted && fs.existsSync(distDir)) {
     app.use(express.static(distDir));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(distDir, 'index.html'));

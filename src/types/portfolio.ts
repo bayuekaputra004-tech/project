@@ -12,6 +12,55 @@ export interface SocialLink {
   handle: string;
 }
 
+export interface VentureItem {
+  id: number;
+  nama: string;
+  peran: string;
+  lokasi: string;
+  status: string;
+  bidang: string;
+  deskripsi: string;
+  tautan?: string;
+}
+
+export interface ExperienceItem {
+  id: number;
+  posisi: string;
+  instansi: string;
+  lokasi: string;
+  bidang: string;
+  deskripsi: string;
+  gambarList?: {
+    src: string;
+    alt: string;
+    cropCenter?: boolean;
+  }[];
+}
+
+export interface AchievementItem {
+  id: number;
+  judul: string;
+  tingkat: string;
+  bidang: string;
+  deskripsi: string;
+  gambarList?: {
+    src: string;
+    alt: string;
+  }[];
+}
+
+export interface LeadershipItem {
+  id: number;
+  peran: string;
+  organisasi: string;
+  periode: string;
+  deskripsi: string;
+  gambarList?: {
+    src: string;
+    alt: string;
+  }[];
+}
+
 export interface Profile {
   nama: string;
   nim: string;
@@ -22,10 +71,18 @@ export interface Profile {
   lokasi: string;
   fotoUrl: string;
   email: string;
+  telepon: string;
+  whatsapp: string;
   githubUrl: string;
   deskripsiSingkat: string;
+  catatanPribadi: string;
+  fokusSaatIni: string[];
   taglineList: string[];
   pendidikan: EducationItem[];
+  ekosistemUsaha: VentureItem[];
+  pengalamanKerja: ExperienceItem[];
+  prestasi: AchievementItem[];
+  organisasi: LeadershipItem[];
   tautanSosial: SocialLink[];
 }
 
